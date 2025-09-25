@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="dashboard">
+        <h2>Панель сотрудника</h2>
+        <p>Добро пожаловать, {{ staff.full_name }}!</p>
+        
+        <div class="requests-section">
+            <h3>Новые заявки</h3>
+            {% if new_requests %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Пассажир</th>
+                            <th>Откуда</th>
+                            <th>Куда</th>
+                            <th>Тип</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in new_requests %}
+                            <tr>
+                                <td>{{ req.request_time.strftime('%d.%m.%Y %H:%M') }}</td>
+                                <td>{{ req.user.full_name }}</td>
+                                <td>{{ req.from_station }}</td>
+                                <td>{{ req.to_station }}</td>
+                                <td>
+                                    {% if req.mobility_type == 'visual' %}Слабовидящий
+                                    {% elif req.mobility_type == 'wheelchair' %}Колясочник
+                                    {% elif req.mobility_type == 'elderly' %}Пенсионер
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <form method="POST" action="{{ url_for('staff_dashboard') }}" class="inline-form">
+                                        <input type="hidden" name="request_id" value="{{ req.id }}">
+                                        <input type="hidden" name="status" value="in_progress">
+                                        <button type="submit" class="button small">Взять в работу</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Нет новых заявок</p>
+            {% endif %}
+        </div>
+        
+        <div class="requests-section">
+            <h3>Заявки в работе</h3>
+            {% if in_progress_requests %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Пассажир</th>
+                            <th>Откуда</th>
+                            <th>Куда</th>
+                            <th>Тип</th>
+                            <th>Сотрудник</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in in_progress_requests %}
+                            <tr>
+                                <td>{{ req.request_time.strftime('%d.%m.%Y %H:%M') }}</td>
+                                <td>{{ req.user.full_name }}</td>
+                                <td>{{ req.from_station }}</td>
+                                <td>{{ req.to_station }}</td>
+                                <td>
+                                    {% if req.mobility_type == 'visual' %}Слабовидящий
+                                    {% elif req.mobility_type == 'wheelchair' %}Колясочник
+                                    {% elif req.mobility_type == 'elderly' %}Пенсионер
+                                    {% endif %}
+                                </td>
+                                <td>{{ req.assigned_staff.full_name if req.assigned_staff else '-' }}</td>
+                                <td>
+                                    <form method="POST" action="{{ url_for('staff_dashboard') }}" class="inline-form">
+                                        <input type="hidden" name="request_id" value="{{ req.id }}">
+                                        <input type="hidden" name="status" value="completed">
+                                        <button type="submit" class="button small">Завершить</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Нет заявок в работе</p>
+            {% endif %}
+        </div>
+        
+        <div class="requests-section">
+            <h3>Завершенные заявки</h3>
+            {% if completed_requests %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Пассажир</th>
+                            <th>Откуда</th>
+                            <th>Куда</th>
+                            <th>Тип</th>
+                            <th>Сотрудник</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in completed_requests %}
+                            <tr>
+                                <td>{{ req.request_time.strftime('%d.%m.%Y %H:%M') }}</td>
+                                <td>{{ req.user.full_name }}</td>
+                                <td>{{ req.from_station }}</td>
+                                <td>{{ req.to_station }}</td>
+                                <td>
+                                    {% if req.mobility_type == 'visual' %}Слабовидящий
+                                    {% elif req.mobility_type == 'wheelchair' %}Колясочник
+                                    {% elif req.mobility_type == 'elderly' %}Пенсионер
+                                    {% endif %}
+                                </td>
+                                <td>{{ req.assigned_staff.full_name if req.assigned_staff else '-' }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Нет завершенных заявок</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

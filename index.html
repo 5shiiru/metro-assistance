@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="welcome">
+        <h2>Добро пожаловать в службу помощи маломобильным пассажирам</h2>
+        <p>Мы помогаем пассажирам с ограниченной мобильностью комфортно передвигаться по московскому метро.</p>
+        
+        <div class="actions">
+            <a href="{{ url_for('login') }}" class="button">Войти</a>
+            <a href="{{ url_for('register') }}" class="button secondary">Зарегистрироваться</a>
+        </div>
+    </div>
+{% endblock %}
